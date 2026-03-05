@@ -232,7 +232,6 @@ curl -fsSL https://raw.githubusercontent.com/你的用户名/openclaw-stock-skil
 ### v1.0.0 (2026-03-05)
 - ✅ 初始版本
 - ✅ 四层架构完整实现
-- ✅ 3.1-3.5智能联动
 - ✅ 一键安装脚本
 - ✅ 已清理个人数据
 
