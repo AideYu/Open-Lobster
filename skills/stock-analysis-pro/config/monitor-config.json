@@ -1,0 +1,17 @@
+{
+  "monitor": {
+    "enabled": true,
+    "check_interval_minutes": 15,
+    "thresholds": {
+      "price_change_percent": 5,
+      "pnl_change_amount": 1000,
+      "market_value_change_percent": 5,
+      "cash_warning_amount": 10000
+    },
+    "quiet_hours": {
+      "start": 23,
+      "end": 8
+    },
+    "max_alerts_per_day": 10
+  }
+}

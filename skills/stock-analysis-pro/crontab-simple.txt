@@ -1,0 +1,16 @@
+# 股票分析自动推送 - 精简版（3次/天）
+# 2026-03-04启用
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# 第一次：09:00 - 早晨复盘（看昨晚美股收盘）
+# 内容：隔夜行情、持仓盈亏、晨报
+0 9 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh morning >> ~/.openclaw/workspace/stocks/logs/cron-morning.log 2>&1
+
+# 第二次：17:00 - 下午盘前（美股开盘前4.5小时）
+# 内容：盘前扫描、板块情绪、关键价位
+0 17 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh premarket >> ~/.openclaw/workspace/stocks/logs/cron-premarket.log 2>&1
+
+# 第三次：00:00 - 夜里盘中（美股开盘2.5小时）
+# 内容：技术分析、盘中走势、异动检查
+0 0 * * 3-7 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh intraday >> ~/.openclaw/workspace/stocks/logs/cron-intraday.log 2>&1

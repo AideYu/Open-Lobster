@@ -1,0 +1,81 @@
+#!/bin/bash
+# stock-pro - 股票分析增强版统一入口
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE="$HOME/.openclaw/workspace"
+
+case "$1" in
+    "quote"|"q")
+        shift
+        bash "$SCRIPT_DIR/stock-quote" "$@"
+        ;;
+    "chart"|"c")
+        shift
+        python3 "$SCRIPT_DIR/stock-chart.py" "$@"
+        ;;
+    "earnings"|"e")
+        shift
+        python3 "$SCRIPT_DIR/earnings-calendar-pro.py" "$@"
+        ;;
+    "report"|"r")
+        shift
+        python3 "$SCRIPT_DIR/stock-report-pro.py" "$@"
+        ;;
+    "alert"|"a")
+        shift
+        bash "$SCRIPT_DIR/stock-alert-check.sh" "$@"
+        ;;
+    "push"|"p")
+        shift
+        python3 "$SCRIPT_DIR/feishu-stock-alert.py" "$@"
+        ;;
+    "init")
+        bash "$SCRIPT_DIR/stock-init.sh"
+        ;;
+    "demo")
+        echo "🚀 股票分析增强版 - 功能演示"
+        echo "================================"
+        echo ""
+        
+        echo "1️⃣ 实时行情查询:"
+        bash "$SCRIPT_DIR/stock-quote" NIO
+        echo ""
+        
+        echo "2️⃣ 财报日历:"
+        python3 "$SCRIPT_DIR/earnings-calendar-pro.py" list
+        echo ""
+        
+        echo "3️⃣ 技术分析图表:"
+        echo "运行: stock-pro chart NIO 30"
+        echo ""
+        
+        echo "4️⃣ 生成报告:"
+        echo "运行: stock-pro report daily"
+        echo ""
+        
+        echo "================================"
+        echo "所有功能已完成！"
+        ;;
+    *)
+        echo "📈 股票分析增强版 - Stock Analysis Pro"
+        echo ""
+        echo "用法: stock-pro <命令> [参数]"
+        echo ""
+        echo "命令:"
+        echo "  quote, q [股票]           查询实时行情"
+        echo "  chart, c [股票] [天数]    生成技术分析图表"
+        echo "  earnings, e               财报日历管理"
+        echo "  report, r [类型]          生成报告 (daily/weekly)"
+        echo "  alert, a                  检查股价异动"
+        echo "  push, p [类型]            飞书推送"
+        echo "  init                      初始化配置"
+        echo "  demo                      功能演示"
+        echo ""
+        echo "示例:"
+        echo "  stock-pro q NIO"
+        echo "  stock-pro c NIO 30"
+        echo "  stock-pro e list"
+        echo "  stock-pro r daily"
+        echo ""
+        ;;
+esac

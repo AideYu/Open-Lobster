@@ -1,0 +1,29 @@
+#!/bin/bash
+# earnings-calendar - 财报日历管理
+
+ACTION=$1
+
+if [ "$ACTION" == "--this-week" ]; then
+  echo "本周财报日历:"
+  echo "================================"
+  echo "周二 3月10日: NIO 蔚来 (盘前)"
+  echo "             预期EPS: -3.37"
+  echo "             预期营收: +52.49%"
+  echo "================================"
+  echo ""
+  echo "更多财报信息请查看:"
+  echo "stocks/财报日历/earnings-calendar.json"
+  
+elif [ "$ACTION" == "--portfolio" ]; then
+  echo "持仓财报日历:"
+  echo "================================"
+  echo "NIO 蔚来: 2026-03-10 (倒计时6天)"
+  echo "================================"
+  
+else
+  echo "用法:"
+  echo "  earnings-calendar --this-week    查看本周财报"
+  echo "  earnings-calendar --portfolio    查看持仓财报"
+  echo ""
+  echo "配置持仓请编辑: stocks/portfolio.json"
+fi

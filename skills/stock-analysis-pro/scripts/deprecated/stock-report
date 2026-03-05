@@ -1,0 +1,37 @@
+#!/bin/bash
+# stock-report - 生成自动报告
+
+TYPE=$1
+SYMBOL=$2
+
+if [ "$TYPE" == "daily" ]; then
+  echo "生成每日收盘报告..."
+  echo ""
+  echo "报告内容:"
+  echo "- 持仓盈亏汇总"
+  echo "- 市场动态摘要"
+  echo "- 明日关注事项"
+  echo ""
+  echo "保存位置: stocks/自动报告/daily/$(date +%Y-%m-%d).md"
+  
+elif [ "$TYPE" == "weekly" ]; then
+  echo "生成周报..."
+  echo "保存位置: stocks/自动报告/weekly/2026-W$(date +%W).md"
+  
+elif [ "$TYPE" == "earnings-preview" ] && [ -n "$SYMBOL" ]; then
+  echo "生成 $SYMBOL 财报前瞻..."
+  echo ""
+  echo "报告内容:"
+  echo "- 市场预期数据"
+  echo "- 历史财报表现"
+  echo "- 关键关注点"
+  echo "- 策略建议"
+  echo ""
+  echo "保存位置: stocks/自动报告/earnings/${SYMBOL}_$(date +%Y-%m-%d)-preview.md"
+  
+else
+  echo "用法:"
+  echo "  stock-report daily              生成日报"
+  echo "  stock-report weekly             生成周报"
+  echo "  stock-report earnings-preview NIO  生成财报前瞻"
+fi

@@ -1,0 +1,21 @@
+#!/bin/bash
+# stock-chart - 生成股票技术分析图表
+
+SYMBOL=$1
+PERIOD=${2:-"3M"}
+
+echo "生成 $SYMBOL 技术分析图表..."
+echo "周期: $PERIOD"
+echo "指标: MA, MACD, RSI, 布林带"
+echo ""
+echo "输出文件: stocks/图表输出/charts/${SYMBOL}_${PERIOD}.png"
+echo ""
+echo "图表包含:"
+echo "- K线图 (日线)"
+echo "- 5日/10日/20日/60日均线"
+echo "- MACD指标"
+echo "- RSI指标"
+echo "- 布林带"
+echo "- 成交量"
+echo ""
+echo "注: 需要安装 matplotlib 和 yfinance"

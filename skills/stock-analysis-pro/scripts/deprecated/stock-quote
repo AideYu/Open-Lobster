@@ -1,0 +1,89 @@
+#!/bin/bash
+# stock-quote - 获取股票实时行情（支持Alpha Vantage）
+
+SYMBOL=$1
+API_KEY="5OZJPRM6TWRYQKN9"
+CACHE_DIR="$HOME/.openclaw/workspace/stocks/市场数据/quotes"
+CACHE_TTL=300  # 5分钟缓存
+
+# 创建缓存目录
+mkdir -p "$CACHE_DIR"
+
+if [ -z "$SYMBOL" ]; then
+  echo "用法: stock-quote <股票代码>"
+  echo "示例: stock-quote NIO"
+  exit 1
+fi
+
+# 转换代码格式（美股直接传入，A股需要处理）
+SYMBOL_UPPER=$(echo "$SYMBOL" | tr '[:lower:]' '[:upper:]')
+CACHE_FILE="$CACHE_DIR/${SYMBOL_UPPER}.json"
+
+# 检查缓存
+if [ -f "$CACHE_FILE" ]; then
+  CACHE_AGE=$(($(date +%s) - $(stat -f%c "$CACHE_FILE" 2>/dev/null || stat -c%Y "$CACHE_FILE" 2>/dev/null)))
+  if [ "$CACHE_AGE" -lt "$CACHE_TTL" ]; then
+    echo "[缓存数据 $((${CACHE_AGE}/60))分钟前]"
+    cat "$CACHE_FILE"
+    exit 0
+  fi
+fi
+
+# 调用Alpha Vantage API
+echo "正在查询 $SYMBOL_UPPER 行情..."
+
+# 使用curl获取实时行情
+RESPONSE=$(curl -s "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${SYMBOL_UPPER}&apikey=${API_KEY}")
+
+# 检查API响应
+if echo "$RESPONSE" | grep -q "Error Message"; then
+  echo "错误: 无法获取股票数据"
+  echo "$RESPONSE"
+  exit 1
+fi
+
+# 解析数据（简化版）
+PRICE=$(echo "$RESPONSE" | grep -o '"05. price": "[^"]*"' | cut -d'"' -f4)
+CHANGE=$(echo "$RESPONSE" | grep -o '"09. change": "[^"]*"' | cut -d'"' -f4)
+CHANGE_PCT=$(echo "$RESPONSE" | grep -o '"10. change percent": "[^"]*"' | cut -d'"' -f4)
+VOLUME=$(echo "$RESPONSE" | grep -o '"06. volume": "[^"]*"' | cut -d'"' -f4)
+LATEST=$(echo "$RESPONSE" | grep -o '"07. latest trading day": "[^"]*"' | cut -d'"' -f4)
+
+if [ -z "$PRICE" ]; then
+  echo "警告: API响应异常，可能是频率限制或股票代码错误"
+  echo "原始响应:"
+  echo "$RESPONSE" | head -c 500
+  exit 1
+fi
+
+# 格式化输出
+OUTPUT="{
+  \"symbol\": \"${SYMBOL_UPPER}\",
+  \"price\": \"${PRICE}\",
+  \"change\": \"${CHANGE}\",
+  \"change_percent\": \"${CHANGE_PCT}\",
+  \"volume\": \"${VOLUME}\",
+  \"latest_trading_day\": \"${LATEST}\",
+  \"timestamp\": \"$(date -u +"%Y-%m-%dT%H:%M:%SZ")\"
+}"
+
+# 保存到缓存
+echo "$OUTPUT" > "$CACHE_FILE"
+
+# 输出结果
+echo "================================"
+echo "股票: ${SYMBOL_UPPER}"
+echo "价格: \$${PRICE}"
+echo "涨跌: ${CHANGE} (${CHANGE_PCT})"
+echo "成交量: ${VOLUME}"
+echo "更新时间: ${LATEST}"
+echo "================================"
+echo ""
+echo "完整数据:"
+echo "$OUTPUT" | python3 -m json.tool 2>/dev/null || echo "$OUTPUT"
+
+# 飞书友好格式（简洁版）
+echo ""
+echo "📊 ${SYMBOL_UPPER} 实时行情"
+echo "价格: \$${PRICE}"
+echo "涨跌: ${CHANGE} (${CHANGE_PCT})"

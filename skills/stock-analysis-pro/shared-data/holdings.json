@@ -1,0 +1,21 @@
+{
+  "_注释": "⚠️ 这是示例数据！请修改为你的实际持仓",
+  "portfolio": {
+    "total_assets": 100000.00,
+    "available_cash": 50000.00,
+    "unrealized_pnl": 0.00,
+    "last_updated": "2026-01-01T00:00:00"
+  },
+  "holdings": [
+    {
+      "symbol": "NIO",
+      "name": "蔚来",
+      "shares": 1000,
+      "cost_basis": 5.00,
+      "current_price": 5.00,
+      "market_value": 5000.00,
+      "unrealized_pnl": 0.00
+    }
+  ],
+  "options": []
+}

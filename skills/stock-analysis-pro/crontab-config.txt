@@ -1,0 +1,58 @@
+# 股票投资日常定时推送 - Cron配置
+# 添加到crontab: crontab -e
+
+# ============================================
+# 📅 日常推送时间表
+# ============================================
+
+# 09:00 - 早晨开盘前（北京时间）
+# 推送：隔夜行情 + 晨报
+0 9 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh morning >> ~/.openclaw/workspace/stocks/logs/cron-morning.log 2>&1
+
+# 21:30 - 美股开盘前（北京时间）
+# 推送：盘前扫描 + 板块情绪
+30 21 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh premarket >> ~/.openclaw/workspace/stocks/logs/cron-premarket.log 2>&1
+
+# 23:00 - 盘中观察（北京时间，美股开盘1.5小时）
+# 推送：技术分析图表 + 走势解读
+0 23 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh intraday >> ~/.openclaw/workspace/stocks/logs/cron-intraday.log 2>&1
+
+# 02:00 - 收盘前（北京时间，美股收盘前1小时）
+# 推送：异动检查 + 收盘提醒
+0 2 * * 3-7 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh before-close >> ~/.openclaw/workspace/stocks/logs/cron-before-close.log 2>&1
+
+# 05:30 - 财报日发布（财报日特别设置）
+# 推送：财报数据解读 + 策略建议
+# 注意：需要手动修改为具体财报日期
+# 30 5 10 3 * /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh earnings >> ~/.openclaw/workspace/stocks/logs/cron-earnings.log 2>&1
+
+# 09:00 - 次日复盘（北京时间，美股收盘后）
+# 推送：持仓总结 + 盈亏更新
+0 9 * * 3-7 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh next-morning >> ~/.openclaw/workspace/stocks/logs/cron-next-morning.log 2>&1
+
+# ============================================
+# 📊 每日收盘报告（美股收盘后，北京时间次日05:00）
+# ============================================
+0 5 * * 3-7 /usr/bin/python3 ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-report-pro.py daily >> ~/.openclaw/workspace/stocks/logs/cron-daily-report.log 2>&1
+
+# ============================================
+# 📈 每周周报（每周六早晨09:00）
+# ============================================
+0 9 * * 6 /usr/bin/python3 ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-report-pro.py weekly >> ~/.openclaw/workspace/stocks/logs/cron-weekly-report.log 2>&1
+
+# ============================================
+# 🔔 股价异动检查（每小时检查一次，美股时段）
+# 美股时段：北京时间 21:30 - 次日05:00
+# ============================================
+# 每小时检查
+0 22-23 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-alert-check.sh >> ~/.openclaw/workspace/stocks/logs/cron-alert.log 2>&1
+0 0-4 * * 3-7 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-alert-check.sh >> ~/.openclaw/workspace/stocks/logs/cron-alert.log 2>&1
+
+# ============================================
+# ⚠️ 重要提醒
+# ============================================
+# 1. 财报日推送需要手动修改日期
+# 2. 确保障碍日志目录存在: mkdir -p ~/.openclaw/workspace/stocks/logs
+# 3. 所有时间均为北京时间
+# 4. 美股交易日为周二至周六（北京时间）
+# 5. 日志文件会定期清理，注意磁盘空间
