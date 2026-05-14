@@ -10,7 +10,7 @@ import urllib.request
 # 配置
 PORTFOLIO_FILE = os.path.expanduser("~/.openclaw/workspace/stocks/portfolio.json")
 EARNINGS_CACHE = os.path.expanduser("~/.openclaw/workspace/stocks/财报日历/earnings-data.json")
-API_KEY = "5OZJPRM6TWRYQKN9"
+API_KEY = os.environ.get("ALPHAVANTAGE_API_KEY", "demo")
 
 def load_portfolio():
     """加载持仓配置"""

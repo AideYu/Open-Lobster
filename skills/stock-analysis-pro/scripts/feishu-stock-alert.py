@@ -14,7 +14,7 @@ def send_feishu_message(title, content, msg_type="text"):
     """发送飞书消息"""
     
     # 这里需要从配置文件读取实际的webhook
-    config_file = os.path.expanduser("~/.openclaw/workspace/skills/stock-analysis-pro/config.json")
+    config_file = os.path.expanduser("~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/config.json")
     webhook = None
     
     try:

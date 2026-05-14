@@ -7,7 +7,7 @@ description: |
   - ✅ 完整技术分析（MA/MACD/RSI/量能/乖离率/支撑）
   - ✅ 100分综合评分系统
   - ✅ AI决策看板生成（信号+目标价+止损）
-  - ✅ 新闻搜索与消息面分析
+  - ✅ 新闻检索与消息面分析（Tavily / SerpAPI / Claude 内置搜索兜底）
   - ✅ 策略建议（Covered Call时机、期权操作）
   - ✅ 分析报告自动归档（保存到stocks/NIO/analysis/）
   - ❌ 不维护实时数据（读取stock-analysis-pro的共享数据）
@@ -33,7 +33,7 @@ description: |
 | **完整技术指标** | MA/MACD/RSI/量能/乖离率/支撑位 | 详细数据 |
 | **AI决策看板** | 综合技术面+消息面+宏观，生成买卖信号 | Markdown报告 |
 | **策略建议** | Covered Call时机、期权操作方案 | 具体参数 |
-| **新闻分析** | 搜索最新新闻，分析对股价影响 | 新闻摘要 |
+| **新闻分析** | 通过 Tavily / SerpAPI 检索最新新闻，分析对股价影响 | 新闻摘要 |
 
 ---
 
@@ -92,7 +92,7 @@ stocks/NIO/
 ### 使用钩子手动归档
 ```bash
 # 生成报告后调用归档
-bash ~/.openclaw/workspace/skills/Stock-Analysis-Skill/scripts/archive-hook.sh /path/to/report.md
+bash ~/.openclaw/workspace-stock-investor/skills/Stock-Analysis-Skill/scripts/archive-hook.sh /path/to/report.md
 ```
 
 ---

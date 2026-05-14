@@ -184,13 +184,13 @@ python3 skills/stock-analysis-pro/scripts/feishu-stock-alert.py earnings NIO 202
 crontab -e
 
 # 每小时检查一次股价异动
-0 * * * * /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-alert-check.sh >> ~/.openclaw/workspace/stocks/alert.log 2>&1
+0 * * * * /bin/bash ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/stock-alert-check.sh >> ~/.openclaw/workspace/stocks/alert.log 2>&1
 
 # 美股收盘后生成日报（北京时间次日5:00）
-0 5 * * 2-6 /usr/bin/python3 ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-report-pro.py daily
+0 5 * * 2-6 /usr/bin/python3 ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/stock-report-pro.py daily
 
 # 每周五收盘后生成周报（北京时间周六5:00）
-0 5 * * 6 /usr/bin/python3 ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-report-pro.py weekly
+0 5 * * 6 /usr/bin/python3 ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/stock-report-pro.py weekly
 ```
 
 ### 方式2：使用OpenClaw内置定时器

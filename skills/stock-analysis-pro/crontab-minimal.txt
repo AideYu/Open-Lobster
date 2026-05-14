@@ -5,4 +5,4 @@ PATH=/usr/local/bin:/usr/bin:/bin
 
 # 09:00 - 早晨复盘（隔夜美股收盘数据）
 # 内容：隔夜行情、持仓盈亏、晨报
-0 9 * * 2-6 /bin/bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/stock-daily-routine.sh morning >> ~/.openclaw/workspace/stocks/logs/cron-morning.log 2>&1
+0 9 * * 2-6 /bin/bash ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/stock-daily-routine.sh morning >> ~/.openclaw/workspace/stocks/logs/cron-morning.log 2>&1

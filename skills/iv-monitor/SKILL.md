@@ -57,12 +57,12 @@ skills/iv-monitor/
 
 ### 手动查询
 ```bash
-bash ~/.openclaw/workspace/skills/iv-monitor/scripts/iv-monitor.sh
+bash ~/.openclaw/workspace-stock-investor/skills/iv-monitor/scripts/iv-monitor.sh
 ```
 
 ### 查看历史
 ```bash
-cat ~/.openclaw/workspace/skills/iv-monitor/data/iv-history.json
+cat ~/.openclaw/workspace-stock-investor/skills/iv-monitor/data/iv-history.json
 ```
 
 ---
@@ -84,7 +84,7 @@ cat ~/.openclaw/workspace/skills/iv-monitor/data/iv-history.json
 ### LaunchAgent (macOS)
 - **任务**: `com.openclaw.iv-monitor`
 - **频率**: 每天3次（09:30 / 14:00 / 21:30）
-- **日志**: `~/.openclaw/workspace/skills/iv-monitor/logs/`
+- **日志**: `~/.openclaw/workspace-stock-investor/skills/iv-monitor/logs/`
 
 ### 手动控制
 ```bash

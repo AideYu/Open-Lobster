@@ -19,4 +19,4 @@ if [ ! -f "$REPORT_FILE" ]; then
 fi
 
 # 读取报告内容并调用归档脚本
-cat "$REPORT_FILE" | bash ~/.openclaw/workspace/skills/Stock-Analysis-Skill/scripts/auto-archive.sh
+cat "$REPORT_FILE" | bash ~/.openclaw/workspace-stock-investor/skills/Stock-Analysis-Skill/scripts/auto-archive.sh

@@ -19,7 +19,7 @@ for SYMBOL in "${SYMBOLS[@]}"; do
     echo "检查 $SYMBOL..."
     
     # 获取实时行情
-    RESPONSE=$(curl -s "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${SYMBOL}&apikey=5OZJPRM6TWRYQKN9" \
+    RESPONSE=$(curl -s "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${SYMBOL}&apikey=${ALPHAVANTAGE_API_KEY:-demo}" \
         --insecure 2>/dev/null)
     
     # 解析数据

@@ -66,7 +66,7 @@ pip3 install akshare yfinance
 [STEP 2] Python 脚本获取数据 → 实时行情 + 120日K线 + 技术指标计算
       │
       ▼
-[STEP 3] WebSearch 搜索最新新闻 → 2-3条/股
+[STEP 3] 新闻搜索（Tavily / SerpAPI / Claude Search 兜底）→ 2-3条/股
       │
       ▼
 [STEP 4] Claude AI 综合分析 → 技术面(60%) + 消息面(30%) + 宏观(10%)
@@ -187,7 +187,7 @@ A股:  Tushare Pro → efinance → akshare → yfinance
 ### 新闻降级链
 
 ```
-Tavily → SerpAPI → Claude WebSearch（兜底，无需配置）
+Tavily → SerpAPI → Claude 内置搜索（兜底，无需配置）
 ```
 
 ## 数据来源

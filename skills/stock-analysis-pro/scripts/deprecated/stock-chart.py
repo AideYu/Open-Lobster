@@ -9,7 +9,7 @@ import urllib.request
 import urllib.parse
 
 # Alpha Vantage API配置
-API_KEY = "5OZJPRM6TWRYQKN9"
+API_KEY = os.environ.get("ALPHAVANTAGE_API_KEY", "demo")
 CACHE_DIR = os.path.expanduser("~/.openclaw/workspace/stocks/市场数据")
 OUTPUT_DIR = os.path.expanduser("~/.openclaw/workspace/stocks/图表输出/charts")
 

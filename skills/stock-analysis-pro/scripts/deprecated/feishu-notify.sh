@@ -2,7 +2,7 @@
 # feishu-notify.sh - 发送消息到当前飞书对话
 
 # 获取当前对话的chat_id（从你的用户ID）
-CHAT_ID="user:ou_811cb3efbe1f086d79573ee8dc193ad3"
+CHAT_ID="user:YOUR_OPEN_ID"
 ACCOUNT_ID="default"
 
 # 消息内容

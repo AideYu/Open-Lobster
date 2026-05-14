@@ -34,10 +34,10 @@ curl -fsSL https://raw.githubusercontent.com/你的用户名/openclaw-stock-skil
 git clone https://github.com/你的用户名/openclaw-stock-skills.git
 
 # 2. 复制技能
-cp -r openclaw-stock-skills/skills/* ~/.openclaw/workspace/skills/
+cp -r openclaw-stock-skills/skills/* ~/.openclaw/workspace-stock-investor/skills/
 
 # 3. 运行配置向导
-bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/setup-wizard.sh
+bash ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/setup-wizard.sh
 ```
 
 ---
@@ -46,7 +46,7 @@ bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/setup-wizard.sh
 
 ### 1. 配置飞书Webhook
 
-编辑 `~/.openclaw/workspace/skills/stock-analysis-pro/config.json`:
+编辑 `~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/config.json`:
 
 ```json
 {
@@ -64,7 +64,7 @@ bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/setup-wizard.sh
 
 ### 2. 配置持仓数据
 
-编辑 `~/.openclaw/workspace/skills/stock-analysis-pro/shared-data/holdings.json`:
+编辑 `~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/shared-data/holdings.json`:
 
 ```json
 {
@@ -232,6 +232,7 @@ curl -fsSL https://raw.githubusercontent.com/你的用户名/openclaw-stock-skil
 ### v1.0.0 (2026-03-05)
 - ✅ 初始版本
 - ✅ 四层架构完整实现
+- ✅ 3.1-3.5智能联动
 - ✅ 一键安装脚本
 - ✅ 已清理个人数据
 

@@ -131,4 +131,24 @@ if [ -n "$WEBHOOK" ]; then
         -d "{\"msg_type\":\"text\",\"content\":{\"text\":\"$MSG\"}}" > /dev/null 2>&1
 fi
 
-echo "✅ 周报生成完成"
+cat <<EOF
+✅ 周报生成完成: $REPORT_FILE
+
+## 本周概览
+- 总资产：${TOTAL_ASSETS} USD
+- 未实现盈亏：${UNREALIZED_PNL} USD
+- NIO持仓：${SHARES}股 @ ${CURRENT_PRICE} USD
+- 市值：${MARKET_VALUE} USD
+
+## 持仓情况
+- 正股：${SHARES}股，成本价 ${COST_BASIS} USD，盈亏 ${HOLDING_PNL} USD
+- 期权持仓：
+${OPTIONS_MARKDOWN}
+
+## 策略回顾
+- Covered Call：等待 IV 高点建仓
+- PUT 风险管理：${PUT_RISK_NOTE}
+
+## 下周计划
+${NEXT_PLAN_MARKDOWN}
+EOF

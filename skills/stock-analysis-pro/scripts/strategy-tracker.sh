@@ -12,6 +12,15 @@ mkdir -p "$(dirname "$LOG_FILE")"
 
 TIMESTAMP=$(date +"%Y-%m-%dT%H:%M:%S+08:00")
 DATE=$(date +"%Y-%m-%d")
+TARGET_QUANTITY="40"
+TARGET_PREMIUM="1800"
+EXECUTED_COUNT="0"
+COMPLETION_PERCENT="0"
+COVERED_CALL_STATUS="未检查"
+PUT_STATUS="未检查"
+PUT_RISK_NOTE="暂无近期 PUT 到期压力"
+STRATEGY_ALERT_SENT="否"
+PUT_ALERT_SENT="否"
 
 echo "[$TIMESTAMP] 策略跟踪检查开始..." >> "$LOG_FILE"
 
@@ -28,18 +37,25 @@ if [ -f "$covered_call_file" ]; then
     echo "[$TIMESTAMP] 检查Covered Call策略..." >> "$LOG_FILE"
     
     # 读取策略目标
-    TARGET_QUANTITY=$(grep -o "每月数量.*[0-9]*" "$covered_call_file" | grep -o "[0-9]*" | head -1 || echo "40")
-    TARGET_PREMIUM=$(grep -o "月度权利金.*[~]*[0-9]*" "$covered_call_file" | grep -o "[0-9]*" | head -1 || echo "1800")
+    TARGET_QUANTITY=$(grep -Eo "每月数量.*[0-9]+" "$covered_call_file" | grep -Eo "[0-9]+" | head -1 || true)
+    TARGET_PREMIUM=$(grep -Eo "月度权利金.*[0-9]+" "$covered_call_file" | grep -Eo "[0-9]+" | head -1 || true)
+    TARGET_QUANTITY=${TARGET_QUANTITY:-"40"}
+    TARGET_PREMIUM=${TARGET_PREMIUM:-"1800"}
     
     # 统计本月已执行数量
     CURRENT_MONTH=$(date +"%Y-%m")
     EXECUTED_COUNT=$(grep -c "^| $CURRENT_MONTH" "$covered_call_file" 2>/dev/null || echo "0")
     
+    if [ "$TARGET_QUANTITY" -gt 0 ]; then
+        COMPLETION_PERCENT=$(( EXECUTED_COUNT * 100 / TARGET_QUANTITY ))
+    fi
     echo "[$TIMESTAMP] Covered Call - 目标: ${TARGET_QUANTITY}张, 已执行: ${EXECUTED_COUNT}张" >> "$LOG_FILE"
+    COVERED_CALL_STATUS="目标 ${TARGET_QUANTITY} 张 | 已执行 ${EXECUTED_COUNT} 张 | 完成度 ${COMPLETION_PERCENT}% | 月度权利金目标 ~$${TARGET_PREMIUM}"
     
     # 如果完成度低于50%，发送提醒
     if [ "$EXECUTED_COUNT" -lt "20" ] && [ "$(date +%d)" -gt "15" ]; then
         echo "[$TIMESTAMP] ⚠️ 本月Covered Call进度滞后" >> "$LOG_FILE"
+        STRATEGY_ALERT_SENT="是"
         
         # 发送飞书提醒
         CONFIG_FILE="$WORKSPACE/skills/iv-monitor/config.json"
@@ -68,6 +84,8 @@ Covered Call进度滞后：
             echo "[$TIMESTAMP] 已发送策略提醒" >> "$LOG_FILE"
         fi
     fi
+else
+    COVERED_CALL_STATUS="未找到 covered-call-plan.md"
 fi
 
 # 检查PUT到期风险
@@ -79,13 +97,16 @@ if [ -f "$put_file" ]; then
     EXPIRY_DATE="2026-05-16"
     TODAY=$(date +%Y-%m-%d)
     DAYS_TO_EXPIRY=$(( ($(date -j -f "%Y-%m-%d" "$EXPIRY_DATE" +%s 2>/dev/null || date -d "$EXPIRY_DATE" +%s) - $(date +%s)) / 86400 ))
+    PUT_RISK_NOTE="${EXPIRY_DATE} 到期，剩余 ${DAYS_TO_EXPIRY} 天"
     
     echo "[$TIMESTAMP] PUT到期倒计时: ${DAYS_TO_EXPIRY}天" >> "$LOG_FILE"
+    PUT_STATUS="到期日 ${EXPIRY_DATE} | 剩余 ${DAYS_TO_EXPIRY} 天"
     
     # 如果少于30天，发送提醒
     if [ "$DAYS_TO_EXPIRY" -le "30" ] && [ "$DAYS_TO_EXPIRY" -gt "0" ]; then
         # 每周提醒一次
         if [ "$(date +%u)" = "1" ]; then  # 周一提醒
+            PUT_ALERT_SENT="是"
             CONFIG_FILE="$WORKSPACE/skills/iv-monitor/config.json"
             WEBHOOK=$(cat "$CONFIG_FILE" 2>/dev/null | grep '"feishu_webhook"' | cut -d'"' -f4)
             
@@ -117,6 +138,22 @@ stocks/NIO/strategy/put-management.md"
             fi
         fi
     fi
+else
+    PUT_STATUS="未找到 put-management.md"
 fi
 
 echo "[$TIMESTAMP] 策略跟踪检查完成" >> "$LOG_FILE"
+
+cat <<EOF
+策略执行跟踪完成
+
+## Covered Call
+- ${COVERED_CALL_STATUS}
+- 当前 NIO 价格：$${CURRENT_PRICE}
+- 本轮提醒是否发送：${STRATEGY_ALERT_SENT}
+
+## PUT 风险
+- ${PUT_STATUS}
+- 风险备注：${PUT_RISK_NOTE}
+- 本轮提醒是否发送：${PUT_ALERT_SENT}
+EOF

@@ -154,10 +154,10 @@ skills/stock-analysis-pro/
 ### 使用方式
 ```bash
 # 记录策略执行
-bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/update-strategy.sh covered-call execute 40 0.60
+bash ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/update-strategy.sh covered-call execute 40 0.60
 
 # 手动检查策略进度
-bash ~/.openclaw/workspace/skills/stock-analysis-pro/scripts/strategy-tracker.sh
+bash ~/.openclaw/workspace-stock-investor/skills/stock-analysis-pro/scripts/strategy-tracker.sh
 ```
 
 ---
